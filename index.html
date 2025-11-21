@@ -16,11 +16,10 @@
       align-items:center;
       justify-content:flex-start;
       color:#222;
-      background: #0066cc;
+      background: linear-gradient(to bottom, #0066cc 0%, #0066cc 50%, #22aa66 50%, #22aa66 100%);
       padding:10px;
       box-sizing:border-box;
     }
-
 
     header{
       width:100%;
@@ -38,21 +37,7 @@
       text-shadow:0 2px 6px rgba(0,0,0,0.6);
     }
 
-
-    /* 国旗配置 */
-    .flags{
-      display:flex;
-      gap:8px;
-      align-items:center;
-    }
-    .flags img{
-      width:34px;
-      height:22px;
-      object-fit:cover;
-      border-radius:4px;
-      box-shadow:0 1px 4px rgba(0,0,0,0.4);
-    }
-
+    /* 画像（旗等）は削除しました */
 
     /* メインカード */
     .card{
@@ -68,7 +53,7 @@
       display:flex;
       flex-direction:column;
     }
-   
+    
     @media(max-width:768px){
       .card{
         padding:12px;
@@ -78,7 +63,7 @@
         min-height:auto;
       }
     }
-   
+    
     @media(max-width:480px){
       .card{
         padding:10px;
@@ -88,32 +73,10 @@
       }
     }
 
-
-    /* 挿入画像（バイブ）スタイル — 画面下部中央に固定（サイズを4倍に変更） */
-    .vibe{
-      width:224px; /* 56px の 4倍 */
-      height:224px; /* 56px の 4倍 */
-      object-fit:contain;
-      border-radius:50%;
-      box-shadow:0 6px 18px rgba(0,0,0,0.35);
-      position:fixed;
-      bottom:22px;
-      left:50%;
-      transform:translateX(-50%);
-      z-index:1000;
-      background:rgba(255,255,255,0.95);
-      padding:8px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-    }
-
-
+    /* 画像（バイブ）は削除しました */
     @media(max-width:420px){
-      .vibe{width:176px;height:176px;bottom:14px;padding:6px} /* 44px の 4倍 */
       .title{font-size:16px}
     }
-
 
     h1{margin:0 0 12px 0;font-size:20px;text-align:center}
     #timer{font-size:1.4em;color:#2b6cb0;margin:8px 0;text-align:center}
@@ -130,12 +93,10 @@
     }
     .option-btn:active{transform:translateY(1px)}
 
-
     #question{visibility:hidden;white-space:pre-line;padding:8px 6px;font-weight:600}
     #options{display:grid;grid-template-columns:1fr;gap:6px;margin-top:6px}
     #result{margin-top:10px;font-weight:700}
     #score{margin-top:6px;color:#444}
-
 
     /* レスポンシブ */
     @media(min-width:720px){
@@ -150,14 +111,11 @@
 </head>
 <body>
   <header>
-    <img src="バイブ.png" alt="バイブ" class="vibe">
     <div class="title">🎓 Day10 TOEIC模擬クイズ — 問題は音声で出題され、選択肢は常時表示</div>
   </header>
 
-
   <div class="card" role="main">
     <h1>TOEIC 模擬先読みトレーニング</h1>
-
 
     <!-- Timer / start -->
     <div id="timer">03:00</div>
@@ -166,16 +124,13 @@
       <button class="start-btn" id="restartBtn" onclick="restartTraining()" style="display:none;background:#4CAF50">Restart</button>
     </div>
 
-
     <!-- Quiz display -->
     <p id="question">ここに問題が表示されます</p>
     <div id="options" aria-live="polite"></div>
 
-
     <p id="result" aria-atomic="true"></p>
     <p id="score" aria-atomic="true"></p>
   </div>
-
 
   <script>
     // 既存4問 + 10問追加 = 14問
@@ -184,7 +139,6 @@
       { part: "Part 2", question: "Could you announce the results at the meeting?", options: ["① Yes, I will announce them.", "② No, I don’t like meetings.", "③ The results are very interesting."], answer: 0 },
       { part: "Part 3", dialogueContext: "M: The supplier delayed the delivery. W: I'll contact them and adjust the schedule.", question: "What will the woman do?", options: ["① Contact the supplier and adjust the schedule.", "② Cancel the order.", "③ Ignore the delay."], answer: 0 },
       { part: "Part 4", dialogueContext: "[Announcement] Attention: The equipment inspection will take place tomorrow morning.", question: "What is the announcement about?", options: ["① Equipment inspection", "② A new contract", "③ Office closure"], answer: 0 },
-
 
       // 追加10問（例）
       { part: "Part 2", question: "How do you want your report delivered?", options: ["① By email, please.", "② I will deliver it later.", "③ The report is finished."], answer: 0 },
@@ -202,7 +156,6 @@
       { part: "Part 4", dialogueContext: "[Announcement] Free parking is available for visitors in lot B.", question: "Who is the parking available for?", options: ["① Employees only", "② Visitors", "③ Delivery trucks"], answer: 1 }
     ];
 
-
     let current = 0, score = 0;
     let countdown, autoProgress;
     const timerEl = document.getElementById("timer");
@@ -213,14 +166,12 @@
     const resultEl = document.getElementById("result");
     const scoreEl = document.getElementById("score");
 
-
     function startTraining() {
       let timeRemaining = 3 * 60;
       startBtn.disabled = true;
       restartBtn.style.display = 'none';
       score = 0; current = 0;
       updateScore();
-
 
       countdown = setInterval(() => {
         timeRemaining--;
@@ -233,10 +184,8 @@
         }
       }, 1000);
 
-
       loadQuestion();
     }
-
 
     function restartTraining(){
       clearInterval(countdown);
@@ -249,7 +198,6 @@
       scoreEl.textContent = '';
     }
 
-
     function loadQuestion() {
       clearTimeout(autoProgress);
       if (current >= quizData.length) {
@@ -261,7 +209,6 @@
       optionsEl.innerHTML = "";
       resultEl.textContent = "";
 
-
       // 常時表示の選択肢
       q.options.forEach((opt, i) => {
         const btn = document.createElement("button");
@@ -271,11 +218,9 @@
         optionsEl.appendChild(btn);
       });
 
-
       // 音声読み上げ開始（読み終わりで問題表示）
       speakQuestion(q);
     }
-
 
     function showQuestion(q) {
       questionEl.style.visibility = "visible";
@@ -286,12 +231,10 @@
       }
     }
 
-
     function checkAnswer(selected, correct) {
       clearTimeout(autoProgress);
       // disable buttons to avoid double clicks
       Array.from(optionsEl.children).forEach(b=>b.disabled=true);
-
 
       if (selected === correct) {
         resultEl.textContent = "✓ 正解！";
@@ -309,12 +252,10 @@
       }, 2500);
     }
 
-
     function nextQuestion() {
       current++;
       loadQuestion();
     }
-
 
     function endQuiz(message) {
       clearInterval(countdown);
@@ -327,11 +268,9 @@
       restartBtn.style.display = 'inline-block';
     }
 
-
     function updateScore(){
       scoreEl.textContent = "現在のスコア：" + score + " / " + quizData.length;
     }
-
 
     // 音声読み上げ（英語）
     function speakQuestion(q) {
@@ -340,7 +279,6 @@
       const voices = synth.getVoices();
       // 優先順: en-US, en-GB, fallback
       const voice = voices.find(v=>/en-US/.test(v.lang)) || voices.find(v=>/en-GB/.test(v.lang)) || voices[0];
-
 
       // まずは前提コンテキスト（dialogueContext）があれば読み上げ
       if (q.dialogueContext) {
